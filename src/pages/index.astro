@@ -1,0 +1,16 @@
+---
+import { person, projects } from '../data/site';
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{person.name}</title>
+  </head>
+  <body>
+    <h1>{person.headline}</h1>
+    <p>{person.summary}</p>
+    <ul>{projects.map((p) => <li>{p.name}: {p.line}</li>)}</ul>
+  </body>
+</html>
