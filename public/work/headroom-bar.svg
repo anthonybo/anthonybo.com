@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1506" height="50" viewBox="0 0 1506 50" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="14">
+<rect width="100%" height="100%" rx="6" fill="#1D1F21"/>
+<rect x="123.20" y="14.00" width="58.80" height="22.00" fill="#FFAF87"/>
+<path d="M123.20,14.00 L123.20,36.00 A11.00,11.00 0 0 1 123.20,14.00 Z" fill="#FFAF87"/>
+<path d="M182.00,14.00 L182.00,36.00 A11.00,11.00 0 0 0 182.00,14.00 Z" fill="#FFAF87"/>
+<text x="14.00" y="29.84" fill="#87AFAF" font-weight="700" xml:space="preserve">Opus 5 1M</text>
+<text x="89.60" y="29.84" fill="#5F5F5F" xml:space="preserve"> - </text>
+<text x="123.20" y="29.84" fill="#000000" font-weight="700" xml:space="preserve"> XHigh </text>
+<text x="198.80" y="29.84" fill="#8A8A8A" xml:space="preserve">Effort</text>
+<text x="299.60" y="29.84" fill="#8A8A8A" xml:space="preserve">110k/1M</text>
+<text x="366.80" y="29.84" fill="#5FAF5F" xml:space="preserve">●</text>
+<text x="383.60" y="29.84" fill="#444444" xml:space="preserve">○</text>
+<text x="400.40" y="29.84" fill="#444444" xml:space="preserve">○</text>
+<text x="417.20" y="29.84" fill="#444444" xml:space="preserve">○</text>
+<text x="434.00" y="29.84" fill="#444444" xml:space="preserve">○</text>
+<text x="492.80" y="29.84" fill="#8A8A8A" xml:space="preserve">Today </text>
+<text x="543.20" y="29.84" fill="#5FAF5F" xml:space="preserve">$39.45</text>
+<text x="660.80" y="29.84" fill="#8A8A8A" xml:space="preserve">5hr </text>
+<text x="694.40" y="29.84" fill="#5FAF5F" xml:space="preserve">███</text>
+<text x="719.60" y="29.84" fill="#444444" xml:space="preserve">░░░░░░░</text>
+<text x="786.80" y="29.84" fill="#D0D0D0" xml:space="preserve">32.0%</text>
+<text x="837.20" y="29.84" fill="#5FAF00" font-weight="700" xml:space="preserve">1hr 27m</text>
+<text x="954.80" y="29.84" fill="#8A8A8A" xml:space="preserve">Weekly </text>
+<text x="1013.60" y="29.84" fill="#5FAF5F" xml:space="preserve">████</text>
+<text x="1047.20" y="29.84" fill="#444444" xml:space="preserve">░░░░░░</text>
+<text x="1106.00" y="29.84" fill="#D0D0D0" xml:space="preserve">38.0%</text>
+<text x="1156.40" y="29.84" fill="#D7AF00" font-weight="700" xml:space="preserve">3d 15hr 30m</text>
+<text x="1307.60" y="29.84" fill="#8A8A8A" xml:space="preserve">Fable </text>
+<text x="1358.00" y="29.84" fill="#5FAF5F" font-weight="700" xml:space="preserve">██████</text>
+<text x="1408.40" y="29.84" fill="#444444" font-weight="700" xml:space="preserve">░░░░</text>
+<text x="1450.40" y="29.84" fill="#D0D0D0" xml:space="preserve">59.0%</text>
+</svg>

@@ -10,5 +10,8 @@
   },
   "dependencies": {
     "astro": "^7.4.10"
+  },
+  "devDependencies": {
+    "playwright-core": "^1.65.2"
   }
 }

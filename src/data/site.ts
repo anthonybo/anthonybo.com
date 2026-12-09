@@ -8,11 +8,11 @@ export const person = {
   summary:
     'Seven years of front-end engineering, five building streaming media products in React and TypeScript at LiveOne.',
   detail:
-    'Primary author of LiveOne\'s partner Web SDK and video ad system, and lead on its React migration.',
+    'Built LiveOne\'s Web SDK and the video ads on its site and TV apps, and moved LiveOne.com to React.',
   email: 'anthonybo.dev@gmail.com',
   resume: '/Anthony_Bocchino_Resume.pdf',
   github: 'https://github.com/anthonybo',
-  linkedin: 'https://www.linkedin.com/in/anthonybo/',
+  linkedin: 'https://www.linkedin.com/in/anthony-bocchino-b79316141/',
 };
 
 // Section order follows the owner's existing site: about, skills, experience, projects, contact.
@@ -24,18 +24,20 @@ export const nav = [
   { label: 'Contact', href: '#contact' },
 ];
 
-// Contact form posts to the owner's own form service, as his client sites do.
-// The form id is issued by that service; empty until one is provisioned.
+// The contact form posts to the mail handler that already runs on this site's server (Apache + PHP,
+// carried over from the old portfolio repo: mail_handler.php sends through Gmail SMTP to
+// anthonybo.dev@gmail.com and answers with plain text). It only works when this build is deployed
+// next to mail_handler.php, phpmailer/ and email_config.php on that server.
 export const contactForm = {
-  endpoint: 'https://forms.bocchino.dev/v1/f/',
-  formId: '',
+  endpoint: '/mail_handler.php',
+  okText: 'Message has been sent',
 };
 
 // DRAFT for the owner to edit. Based on the About text of the 2019 site, brought up to date
 // with the resume. Nothing here goes beyond those two sources.
 export const about = [
   'I studied computer science at California State University, Chico, and started out in application support at Superlative, a web hosting company. Seeing how software gets built and kept running from that seat is what pulled me into development.',
-  'Since 2019 I have worked as a front-end engineer: first on package locker kiosks and a resident mobile app at Parcel Pending, and since 2021 at LiveOne, a music and podcast streaming platform, where I lead the React migration of LiveOne.com and wrote the Web SDK its partner apps run on.',
+  'Since 2019 I have worked as a front-end engineer: first on package locker kiosks and a resident mobile app at Parcel Pending, and since 2021 at LiveOne, a music and podcast streaming platform, where I work on LiveOne.com, the TV apps and the Web SDK they run on.',
   'Outside of work I build things for my own use and finish them. It started with tinkering on my own game servers, and these days it is terminal tools, a weather map, a workout app and a radio scanner.',
 ];
 
@@ -46,36 +48,63 @@ export const skills = [
   { group: 'Testing and quality', items: ['Playwright', 'Jest', 'Vitest', 'React Testing Library', 'axe-core', 'WCAG 2.1', 'Sentry', 'Docker', 'Git'] },
 ];
 
-// Highlights are shortened from the resume, in the resume's order of weight.
-export const experience = [
+// DRAFT for the owner to edit. Every fact is from the resume; the wording is plain on purpose:
+// no "led" or "primary author" (the React migration was shared work).
+export type Job = { company: string; about: string; title: string; years: string; groups: { name: string; items: string[] }[] };
+
+export const experience: Job[] = [
   {
     company: 'LiveOne',
-    about: 'Music and podcast streaming platform with video and live concerts',
+    about: 'Music and podcast streaming with video and live concerts, on the web, smart TVs and partner apps.',
     title: 'Senior Software Engineer, Front-End',
-    years: '2021 to present',
-    summary:
-      'Leads the React migration of LiveOne.com, owns the Web SDK its partner and TV apps run on, and built its video ad system.',
-    highlights: [
-      'Lead the KnockoutJS-to-React migration of LiveOne.com, including a search rewrite, WCAG 2.1 fixes and Playwright end-to-end tests.',
-      'Designed and own the LiveOne Web SDK: auth, audio and video playback, search and analytics in one JavaScript library built for partner reuse.',
-      'Extended VAST and Google Ad Manager video ads on LiveOne.com and built the SDK\'s pluggable ad manager.',
-      'Built the Costco member-linking portal as its primary developer, and an embeddable radio widget with a postMessage control API.',
-      'Built Meet & Greet, a WebRTC platform for one-to-one fan and celebrity video calls, and a pay-per-view front end with live chat.',
-      'Delivered video playback and remote handling for the LiveOne TV app on Samsung, LG and Vizio, tuned for low-end sets.',
+    years: 'Mar 2021 – present',
+    groups: [
+      { name: 'TV apps and the Web SDK', items: [
+        'Built the LiveOne Web SDK, one JavaScript library for sign-in, audio and video playback, search and analytics. The Samsung, LG and Vizio TV apps run on it, and I wrote its partner docs and a React reference app for the Tesla in-car browser.',
+        'Built video playback, remote control handling and Voice Guide support for the TV app (React 19, TypeScript, Vite).',
+        'Fixed black screens on older TVs running Chrome 47 to 72, and got the app through Samsung store review on 2024 to 2026 models.',
+        'Made the app hold up on low-end Vizio TVs with 1 GB of RAM: a Playwright and Docker harness to measure FPS and memory, then video quality tiers and a stall watchdog in the SDK.',
+        'Brought video ads to TV with a pluggable ad manager in the SDK, including a Vizio provider.',
+      ] },
+      { name: 'LiveOne.com', items: [
+        'Moved LiveOne.com from KnockoutJS to React, including a new search, a site-wide dark theme and Playwright and axe-core tests.',
+        'Fixed accessibility across the site and login flow to WCAG 2.1: ARIA, focus handling and semantic markup in more than 25 files.',
+        'Extended the VAST and Google Ad Manager video ads on LiveOne.com, which serve about 40,000 ads a month.',
+        'Added Chromecast for audio and video, audiobooks and podcasts, and privacy features: account deletion, VCDPA opt-out and Global Privacy Control.',
+      ] },
+      { name: 'Built from scratch', items: [
+        'The Costco member-linking portal (React 19, Redux Toolkit, MUI), plus upgrade, activation and onboarding flows for Hoopla, Walmart and Groove.',
+        'Meet & Greet: one-to-one fan and celebrity video calls over WebRTC, with a waiting room, A/V check, guest queue, timed calls, recording and chat.',
+        'The front end for the Social Gloves pay-per-view boxing event: fight card, purchase flow, merch and PubNub chat across rooms, with AWS Lambda behind the traffic spike.',
+        'An embeddable radio widget other sites can drop in, with a postMessage control API, six themes and a test harness that checks audio keeps playing across page changes.',
+      ] },
+      { name: 'Day to day', items: [
+        'Review front-end pull requests, including work from an outside agency, and write design docs that set the approach before new features.',
+        'Fixed a production CPU spike the day it came in: a runaway regex in a Java request filter, replaced with plain string checks, unit tests and a one-line repro for QA.',
+        'Build internal tools: a macOS app that puts the Samsung, LG and Vizio deploy tools from three repos in one window, a Vizio network inspector and live usage dashboards.',
+      ] },
     ],
   },
   {
     company: 'Parcel Pending',
-    about: 'Smart package locker company',
+    about: 'Smart package lockers for apartment buildings.',
     title: 'Software Engineer',
-    years: '2019 to 2021',
-    summary: 'Built package locker kiosk software in Node.js and Angular and maintained the resident mobile app.',
-    highlights: [
-      'Built package locker kiosk software in Node.js and Angular, with components shared across kiosk models.',
-      'Maintained the Ionic and Cordova resident mobile app.',
-      'Created custom kiosk flows for clients with special requirements.',
+    years: 'Jun 2019 – Mar 2021',
+    groups: [
+      { name: 'Kiosks and the resident app', items: [
+        'Built package locker kiosk software in Node.js and Angular, with components shared across kiosk models running on CentOS hardware.',
+        'Kept the Ionic and Cordova resident app running for roughly 100,000 people.',
+        'Wrote tooling to switch kiosk environments by hardware type, and handled locker database changes with Knex alongside the web portal and API teams.',
+        'Built custom kiosk flows and designs for clients that needed something special.',
+      ] },
     ],
   },
+];
+
+export const earlier = [
+  { what: 'LordsNetwork', role: 'Founder', years: '2013 – 2020', line: 'Ran a self-funded online game server network for seven years: servers, web store, forums and code review of third-party plugins.' },
+  { what: 'Parapyxl', role: 'Software Engineering Intern', years: '2019', line: 'Built a React, Node.js and MySQL location app on my own, from Figma wireframes to deployment.' },
+  { what: 'Superlative', role: 'Application Support', years: '2017 – 2018', line: 'Built and maintained real estate agent websites, handled DNS changes and trained clients over webinars.' },
 ];
 
 export type Project = {

@@ -1,0 +1,56 @@
+{
+  "generated": "2026-12-09T04:13:10.090Z",
+  "feed": [
+    {
+      "time": "Dec 08",
+      "kind": "commit",
+      "repo": "pressroom",
+      "ref": "1d08b0e",
+      "message": "Spawn a third of the processes at rest, and none of…"
+    },
+    {
+      "time": "Dec 07",
+      "kind": "commit",
+      "repo": "guildhall",
+      "ref": "6a6f876",
+      "message": "Track the picture send fix and the history report i…"
+    },
+    {
+      "time": "Dec 05",
+      "kind": "commit",
+      "repo": "squelch",
+      "ref": "1039bb4",
+      "message": "iOS audio: retry a failed start instead of an endle…"
+    },
+    {
+      "time": "Sep 24",
+      "kind": "commit",
+      "repo": "stormwire",
+      "ref": "0700b62",
+      "message": "Docs: TODO of features to add, with each keyless so…"
+    },
+    {
+      "time": "Sep 24",
+      "kind": "commit",
+      "repo": "bosculpt",
+      "ref": "0cc6250",
+      "message": "Release v0.7.0"
+    },
+    {
+      "time": "Aug 26",
+      "kind": "commit",
+      "repo": "bofare",
+      "ref": "1f3a65d",
+      "message": "Add ground beef filter, servings scaling, and five…"
+    },
+    {
+      "time": "Aug 18",
+      "kind": "commit",
+      "repo": "headroom",
+      "ref": "93751bb",
+      "message": "Show which project and branch the session is on"
+    }
+  ],
+  "commits30": 44,
+  "repos": 7
+}

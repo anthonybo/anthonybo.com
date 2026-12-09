@@ -1,16 +1,279 @@
 ---
-import { person, projects } from '../data/site';
+import '../styles/workspace.css';
+import { person, about, skills, experience, earlier, contactForm } from '../data/site';
+import { workspace, details } from '../data/workspace';
+import Icon from '../components/Icon.astro';
+
+const { projects, feed, status } = workspace;
 ---
 <!doctype html>
 <html lang="en">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>{person.name}</title>
+    <title>{person.name}, software engineer</title>
+    <meta name="description" content="Anthony Bocchino builds web apps, and the tools he uses every day." />
+    <link rel="icon" href="/favicon.ico" sizes="32x32" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <meta name="theme-color" content="#0e0918" />
+    <link rel="preload" href="/fonts/jetbrains-mono-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/bocchino-block.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/plates/gh-art.png" as="image" />
   </head>
   <body>
-    <h1>{person.headline}</h1>
-    <p>{person.summary}</p>
-    <ul>{projects.map((p) => <li>{p.name}: {p.line}</li>)}</ul>
+    <main>
+    <div class="ws">
+      <!-- guildhall: the pixel office -->
+      <section class="pane pane--gh" aria-label="guildhall, a pixel office">
+        <header class="bar">
+          <span class="bar__name"><Icon name="play" />guildhall</span>
+          <span class="bar__path">~/projects/guildhall</span>
+          <span class="bar__end">[pixel office v1.4.0] <i class="dot dot--live" aria-hidden="true"></i></span>
+        </header>
+        <div class="gh-art">
+          <img src="/plates/gh-art.png" width="1877" height="838" alt="A pixel-art office at night: people coding at desks, a glowing guildhall sign, a city window and a sleeping cat." />
+        </div>
+      </section>
+
+      <!-- whoami -->
+      <section class="pane pane--who" aria-labelledby="who-name">
+        <header class="bar">
+          <span class="bar__name"><Icon name="play" />whoami</span>
+          <span class="bar__path">~</span>
+        </header>
+        <div class="who">
+          <span class="bracket bracket--tl" aria-hidden="true"></span>
+          <h1 id="who-name" class="who__name"><span class="who__first" data-text="Anthony">Anthony</span> <span class="who__last" data-text="Bocchino">Bocchino</span></h1>
+          <span class="bracket bracket--br" aria-hidden="true"></span>
+          <p class="who__role">Software engineer</p>
+          <p class="who__line">I build web apps, and the tools I use every day.</p>
+          <nav class="who__links" aria-label="Links">
+            <a class="lk lk--resume" href={person.resume}><Icon name="file" />Resume</a>
+            <a class="lk lk--github" href={person.github}><Icon name="github-fill" />GitHub</a>
+            <a class="lk lk--linkedin" href={person.linkedin}><Icon name="linkedin-fill" />LinkedIn</a>
+            <a class="lk lk--contact" href="#contact"><Icon name="mail" />Contact</a>
+          </nav>
+          <p class="prompt"><span class="prompt__user">anthony@workspace:~$</span><span class="prompt__cmd" aria-hidden="true"></span><span class="cursor" aria-hidden="true"></span></p>
+        </div>
+      </section>
+
+      <!-- ./projects -->
+      <section class="pane pane--proj" aria-labelledby="proj-title">
+        <header class="bar">
+          <h2 id="proj-title" class="bar__name"><Icon name="play" />./projects</h2>
+          <span class="bar__path">~/projects</span>
+        </header>
+        <ul class="proj">
+          {projects.map((p) => (
+            <li>
+              <a href={`#${p.slug}`} class="proj__row">
+                <span class={`proj__icon proj__icon--${p.slug}`}><Icon name={p.icon} /></span>
+                <span class="proj__name">./{p.slug}</span>
+                <span class="proj__line">{p.line}</span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      <!-- pressroom -->
+      <section class="pane pane--press" aria-labelledby="press-title">
+        <header class="bar">
+          <h2 id="press-title" class="bar__name"><Icon name="play" />pressroom</h2>
+          <span class="bar__path">~/projects/pressroom</span>
+          <span class="bar__end bar__live"><i class="dot dot--live" aria-hidden="true"></i> recent</span>
+        </header>
+        <ol class="feed">
+          {feed.map((e) => (
+            <li class={`feed__row feed__row--${e.kind}`}>
+              <time class="feed__time">{e.time}</time>
+              <span class="feed__icon"><Icon name={e.kind === 'deploy' ? 'rocket' : 'commit'} /></span>
+              <span class="feed__tag">{e.kind.toUpperCase()}</span>
+              <span class="feed__repo">{e.repo}</span>
+              <span class="feed__ref">{e.ref}</span>
+              <span class="feed__msg" title={e.message}>{e.message}</span>
+            </li>
+          ))}
+        </ol>
+      </section>
+
+      <!-- headroom -->
+      <footer class="pane pane--hr" aria-label="headroom statusline">
+        <div class="hr">
+          <span class="hr__name"><Icon name="play" />headroom <span class="hr__ver">v0.9.2</span></span>
+          {status.map((s) => (
+            <span class="hr__seg">
+              <Icon name={s.icon} />
+              {s.label && <span class="hr__label">{s.label}</span>}
+              <span class="hr__value" data-tone={s.tone}>{s.value}</span>
+              {s.meter !== undefined && <span class="meter" style={`--v:${s.meter}`} data-tone={s.tone}></span>}
+              {s.after && <span class="hr__after">{s.after}</span>}
+            </span>
+          ))}
+        </div>
+        <p class="prompt prompt--hr"><span class="prompt__user">anthony@workspace</span> <span class="prompt__chev">»</span><span class="cursor" aria-hidden="true"></span></p>
+      </footer>
+    </div>
+
+    <div class="more">
+      {details.map((d) => (
+        <section class="pane pane--item" id={d.slug} aria-labelledby={`${d.slug}-title`}>
+          <header class="bar">
+            <h2 id={`${d.slug}-title`} class="bar__name"><Icon name="play" />{d.slug}</h2>
+            <span class="bar__path">~/projects/{d.slug}</span>
+            <span class="bar__end bar__tag">[{d.platform}]</span>
+          </header>
+          <div class="item">
+            {d.video ? (
+              <figure class={`item__shot item__shot--video item__shot--${d.slug}`}>
+                <video data-demo muted loop playsinline preload="none" poster={`/demos/${d.video}.jpg`} aria-label={d.image?.alt}>
+                  <source src={`/demos/${d.video}.webm`} type="video/webm" />
+                  <source src={`/demos/${d.video}.mp4`} type="video/mp4" />
+                </video>
+              </figure>
+            ) : d.image && (
+              <figure class={`item__shot${d.image.h / d.image.w < 0.2 ? ' item__shot--strip' : ''}`}>
+                <img src={d.image.src} width={d.image.w} height={d.image.h} alt={d.image.alt} loading="lazy" decoding="async" />
+              </figure>
+            )}
+            <div class="item__text">
+              <p class="item__title">{d.name}</p>
+              <p class="item__body">{d.body}</p>
+              <ul class="item__stack" aria-label="Built with">{d.stack.map((t) => <li>{t}</li>)}</ul>
+              {(d.source || d.live) && (
+                <p class="item__links">
+                  {d.live && <a href={d.live}>live ↗</a>}
+                  {d.source && <a href={d.source}>source ↗</a>}
+                </p>
+              )}
+            </div>
+          </div>
+        </section>
+      ))}
+
+
+
+      <section class="pane pane--exp" id="experience" aria-labelledby="exp-title">
+        <header class="bar">
+          <h2 id="exp-title" class="bar__name"><Icon name="play" />experience</h2>
+          <span class="bar__path">git log ~/career</span>
+        </header>
+        <div class="doc career">
+          {experience.map((e) => (
+            <article class="job">
+              <header class="job__head">
+                <h3 class="job__co">{e.company}</h3>
+                <span class="job__title">{e.title}</span>
+                <span class="job__years">{e.years}</span>
+              </header>
+              <p class="job__about">{e.about}</p>
+              <div class="job__groups">
+                {e.groups.map((g) => (
+                  <section class="job__group">
+                    <h4># {g.name}</h4>
+                    <ul>{g.items.map((it) => <li>{it}</li>)}</ul>
+                  </section>
+                ))}
+              </div>
+            </article>
+          ))}
+          <article class="job job--earlier">
+            <header class="job__head"><h3 class="job__co">Earlier</h3></header>
+            <ul class="earlier">
+              {earlier.map((x) => (
+                <li><span class="earlier__what">{x.what}</span> <span class="earlier__role">{x.role}</span> <span class="job__years">{x.years}</span><p>{x.line}</p></li>
+              ))}
+            </ul>
+          </article>
+          <p><a class="career__resume" href={person.resume}><Icon name="file" />Full resume (PDF)</a></p>
+        </div>
+      </section>
+
+      <section class="pane pane--about" id="about" aria-labelledby="about-title">
+        <header class="bar">
+          <h2 id="about-title" class="bar__name"><Icon name="play" />about</h2>
+          <span class="bar__path">cat ~/about.md</span>
+        </header>
+        <div class="doc">
+          {about.map((p) => <p>{p}</p>)}
+          <dl class="skills">
+            {skills.map((g) => (<><dt>{g.group}</dt><dd>{g.items.join(' · ')}</dd></>))}
+          </dl>
+        </div>
+      </section>
+
+      <section class="pane pane--contact" id="contact" aria-labelledby="contact-title">
+        <header class="bar">
+          <h2 id="contact-title" class="bar__name"><Icon name="play" />contact</h2>
+          <span class="bar__path">./send-message</span>
+        </header>
+        <form class="doc form" method="post" action={contactForm.endpoint} data-ok={contactForm.okText}>
+          <label><span>name</span><input name="name" autocomplete="name" required /></label>
+          <label><span>email</span><input name="email" type="email" autocomplete="email" required /></label>
+          <label class="form__wide"><span>message</span><textarea name="message" rows="5" required></textarea></label>
+          <p class="form__row"><button type="submit">send ↵</button> <span class="form__alt">or email <a href={`mailto:${person.email}`}>{person.email}</a></span></p>
+          <p class="form__status" role="status" aria-live="polite"></p>
+        </form>
+      </section>
+
+    </div>
+    </main>
+    <script>
+      // Demo videos play only while on screen; with reduced motion they wait for a click.
+      const demos = document.querySelectorAll('video[data-demo]');
+      if (matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        demos.forEach((v) => { v.controls = true; });
+      } else {
+        const io = new IntersectionObserver((entries) => entries.forEach((e) => {
+          const v = e.target;
+          if (e.isIntersecting) v.play().catch(() => {}); else v.pause();
+        }), { threshold: 0.35 });
+        demos.forEach((v) => io.observe(v));
+      }
+      // Contact: post to the site's mail handler in the background and report the result in the pane.
+      const form = document.querySelector('form.form');
+      form?.addEventListener('submit', async (ev) => {
+        ev.preventDefault();
+        const status = form.querySelector('.form__status');
+        const button = form.querySelector('button');
+        button.disabled = true; status.dataset.state = 'busy'; status.textContent = '$ sending…';
+        try {
+          const res = await fetch(form.action, { method: 'POST', body: new FormData(form) });
+          const text = (await res.text()).trim();
+          if (res.ok && text.startsWith(form.dataset.ok)) {
+            status.dataset.state = 'ok'; status.textContent = '$ message sent ✓  I will reply to the email you gave.';
+            form.reset();
+          } else {
+            // The handler answers 200 with a short sentence when it refuses; anything else is the server.
+            const said = res.ok && text.length < 300 ? text.replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim() : '';
+            status.dataset.state = 'error';
+            status.textContent = '$ ' + (said || `Could not send the message (server answered ${res.status}). Email anthonybo.dev@gmail.com instead.`);
+          }
+        } catch {
+          status.dataset.state = 'error'; status.textContent = '$ Could not reach the server. Email anthonybo.dev@gmail.com instead.';
+        } finally { button.disabled = false; }
+      });
+
+      // Signature: hovering a project types its command at the whoami prompt.
+      const cmd = document.querySelector('.prompt__cmd');
+      const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+      let timer = 0;
+      const type = (text) => {
+        clearInterval(timer);
+        if (!cmd) return;
+        if (still || !text) { cmd.textContent = text; return; }
+        let i = 0; cmd.textContent = '';
+        timer = setInterval(() => { cmd.textContent = text.slice(0, ++i); if (i >= text.length) clearInterval(timer); }, 38);
+      };
+      document.querySelectorAll('.proj__row').forEach((row) => {
+        const text = ' ' + (row.querySelector('.proj__name')?.textContent ?? '');
+        row.addEventListener('pointerenter', () => type(text));
+        row.addEventListener('focus', () => type(text));
+        row.addEventListener('pointerleave', () => type(''));
+        row.addEventListener('blur', () => type(''));
+      });
+    </script>
   </body>
 </html>
