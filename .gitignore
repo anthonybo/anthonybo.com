@@ -5,3 +5,4 @@ dist/
 .env*
 .wrangler/
 .demo-raw/
+email_config.php
