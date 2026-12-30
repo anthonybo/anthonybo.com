@@ -78,8 +78,18 @@ ol, ul { list-style: none; }
 .dot--live { background: var(--lime); box-shadow: 0 0 calc(8 * var(--u)) var(--lime); }
 
 /* guildhall */
-.gh-art { position: absolute; inset: calc(46 * var(--u)) calc(4 * var(--u)) calc(4 * var(--u)); }
+.gh-art { container-type: size; overflow: hidden; position: absolute; inset: calc(46 * var(--u)) calc(4 * var(--u)) calc(4 * var(--u)); }
 .gh-art img { width: 100%; height: 100%; object-fit: cover; display: block; image-rendering: pixelated; border-radius: calc(3 * var(--u)); }
+/* Snow and stars over the glass. --px is one art pixel as object-fit: cover scales it, so the canvas
+   (760x382 at 652,92 in the 1877x838 art) stays on the window at any pane shape. */
+.gh-window {
+  --px: max(100cqw / 1877, 100cqh / 838);
+  position: absolute; pointer-events: none;
+  left: calc(50% + (652 - 1877 / 2) * var(--px)); top: calc(50% + (92 - 838 / 2) * var(--px));
+  width: calc(760 * var(--px)); height: calc(382 * var(--px));
+  opacity: 0; transition: opacity 1.5s ease-out;
+}
+.gh-window[data-on] { opacity: 1; }
 
 /* whoami */
 .who { position: absolute; inset: calc(40 * var(--u)) 0 0; }
