@@ -13,6 +13,8 @@ SSH="ssh -i $KEY -o BatchMode=yes"
 cd "$(dirname "$0")/.."
 DRY=""; [[ "${1:-}" == "--dry-run" ]] && DRY="--dry-run"
 
+# Refresh the commit feed, the 30-day count and the UPDATED date from local git history.
+node scripts/collect-activity.mjs
 npx astro build
 
 if [[ -z "$DRY" ]]; then

@@ -1,26 +1,26 @@
 {
-  "generated": "2026-12-09T04:13:10.090Z",
+  "generated": "2026-12-30T19:14:24.259Z",
   "feed": [
+    {
+      "time": "Dec 29",
+      "kind": "commit",
+      "repo": "squelch",
+      "ref": "2984436",
+      "message": "Squelch: a weak burst too short to judge no longer…"
+    },
+    {
+      "time": "Dec 28",
+      "kind": "commit",
+      "repo": "guildhall",
+      "ref": "6d77b5a",
+      "message": "The iPhone asks again for the film after a computer…"
+    },
     {
       "time": "Dec 08",
       "kind": "commit",
       "repo": "pressroom",
       "ref": "1d08b0e",
       "message": "Spawn a third of the processes at rest, and none of…"
-    },
-    {
-      "time": "Dec 07",
-      "kind": "commit",
-      "repo": "guildhall",
-      "ref": "6a6f876",
-      "message": "Track the picture send fix and the history report i…"
-    },
-    {
-      "time": "Dec 05",
-      "kind": "commit",
-      "repo": "squelch",
-      "ref": "1039bb4",
-      "message": "iOS audio: retry a failed start instead of an endle…"
     },
     {
       "time": "Sep 24",
@@ -51,6 +51,6 @@
       "message": "Show which project and branch the session is on"
     }
   ],
-  "commits30": 44,
+  "commits30": 194,
   "repos": 7
 }
